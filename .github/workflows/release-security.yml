@@ -9,5 +9,5 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: unabandoned/.github/.github/workflows/reusable-release-security.yml@4edeeb9f882b0c83c058e689a0a01f6654d063fb # main
+    uses: unabandoned/.github/.github/workflows/reusable-release-security.yml@04a9f80cc791d1937c80bb806c081af595debd0b # main
     secrets: inherit
