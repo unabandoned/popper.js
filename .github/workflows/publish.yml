@@ -10,7 +10,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: unabandoned/.github/.github/workflows/reusable-publish.yml@a1dfa9c42328956665529926dcbac9dcf1be5ea6 # main
+    uses: unabandoned/.github/.github/workflows/reusable-publish.yml@8b48eadc6cf9569c12038cfd81312da015c8eec9 # main
     # dist/ is committed (upstream's popper.js@1.16.1 build output, checked
     # byte-for-byte by test/dist-integrity.test.js), so the token-holding job
     # needs no install and no build.
