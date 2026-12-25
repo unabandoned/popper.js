@@ -1,7 +1,9 @@
-// The published files must stay byte-identical to upstream's popper.js@1.16.1
+// The published builds must stay byte-identical to upstream's popper.js@1.16.1
 // tarball: consumers alias this package over `popper.js` and deep-import files
 // such as `popper.js/dist/umd/popper.js`, so a changed byte or a moved file is
-// a behaviour change for them. popper.js-1.16.1.sha256 was generated from
+// a behaviour change for them. Only the builds package.json points to ship;
+// upstream's source maps, standalone popper-utils, ES5-module copies and Flow
+// types do not. popper.js-1.16.1.sha256 lists what is kept, and comes from
 // `npm pack popper.js@1.16.1` (registry integrity
 // sha512-Wb4p1J4zyFTbM+u6WuO4XstYx4Ky9Cewe4DWrel7B0w6VVICvPwdOpotjzcf6eD8TsckVnIMNONQyPIUFOUbCQ==).
 'use strict';
@@ -29,7 +31,7 @@ const walk = (dir) =>
     return e.isDirectory() ? walk(rel) : [rel];
   });
 
-test('every upstream 1.16.1 file is present and byte-identical', () => {
+test('every kept upstream 1.16.1 file is present and byte-identical', () => {
   for (const { hash, file } of manifest) {
     const actual = createHash('sha256')
       .update(fs.readFileSync(path.join(root, file)))
@@ -58,7 +60,7 @@ test('entry points match upstream package.json', () => {
   assert.equal(pkg.dependencies, undefined);
 });
 
-test('the packed tarball ships every upstream file', () => {
+test('the packed tarball ships the entry points and nothing else', () => {
   // npm <= 11 prints an array of results, npm 12 an object keyed by name.
   const report = JSON.parse(
     execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], {
@@ -71,7 +73,13 @@ test('the packed tarball ships every upstream file', () => {
       (f) => f.path
     )
   );
-  for (const { file } of manifest) {
-    assert.ok(packed.has(file), `${file} is missing from the tarball`);
-  }
+  assert.deepEqual([...packed].sort(), [
+    'LICENSE.md',
+    'README.md',
+    'dist/esm/popper.js',
+    'dist/umd/popper.js',
+    'dist/umd/popper.min.js',
+    'index.d.ts',
+    'package.json',
+  ]);
 });

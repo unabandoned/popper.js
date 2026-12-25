@@ -73,7 +73,7 @@ function checkApi(Popper) {
   assert.ok(Array.isArray(Popper.placements));
   assert.ok(Popper.placements.includes('bottom-start'));
   assert.equal(typeof Popper.Defaults, 'object');
-  // Popper.Utils is only window.PopperUtils (from popper-utils.js), not bundled.
+  // Popper.Utils mirrors window.PopperUtils, which this package does not ship.
   assert.ok('Utils' in Popper);
 }
 
@@ -99,7 +99,7 @@ test('package.json#main through require()', async () => {
   window.close();
 });
 
-for (const file of ['dist/esm/popper.js', 'dist/esm/popper.min.js', 'dist/popper.js']) {
+for (const file of ['dist/esm/popper.js']) {
   test(`${file} through import()`, async (t) => {
     // The ESM builds use a .js extension under a package without
     // "type": "module", which bundlers accept and Node does not; import a
@@ -117,11 +117,3 @@ for (const file of ['dist/esm/popper.js', 'dist/esm/popper.min.js', 'dist/popper
     window.close();
   });
 }
-
-test('dist/umd/popper-utils.js exposes the helpers', () => {
-  const window = makeDom();
-  window.eval(read('dist/umd/popper-utils.js'));
-  assert.equal(typeof window.PopperUtils.getBoundaries, 'function');
-  assert.equal(typeof window.PopperUtils.computeAutoPlacement, 'function');
-  window.close();
-});

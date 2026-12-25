@@ -25,8 +25,9 @@
 > in favour of Popper v2 (`@popperjs/core`), but Bootstrap 4 and the plugins built on it still
 > require v1. This fork keeps the v1 line under an owned, non-deprecated name,
 > [`@unabandoned/popper.js`](https://www.npmjs.com/package/@unabandoned/popper.js). It is a
-> drop-in: `dist/`, `src/`, the typings and the `main`/`module`/`unpkg`/`types` fields are
-> byte-identical to `popper.js@1.16.1`, which CI checks on every change. To switch without
+> drop-in: the builds behind the `main`/`module`/`unpkg`/`types` fields are byte-identical to
+> `popper.js@1.16.1`, which CI checks on every change. Upstream's source maps, sources and
+> standalone `popper-utils` files are not published. To switch without
 > touching your imports (including deep ones such as `popper.js/dist/umd/popper.js`), alias it:
 >
 > ```

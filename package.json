@@ -31,9 +31,7 @@
   "sideEffects": false,
   "files": [
     "dist",
-    "src",
-    "index.d.ts",
-    "index.js.flow"
+    "index.d.ts"
   ],
   "scripts": {
     "test": "node --test test/*.test.js",
